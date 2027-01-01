@@ -190,16 +190,16 @@ describe('upstream failures', () => {
 });
 
 describe('CORS', () => {
-  it('answers a preflight from the site', async () => {
+  it.each(['https://reju.nz', 'https://rejusamjohn.pages.dev'])('answers a preflight from %s', async (origin) => {
     const res = await worker.fetch(
       new Request('https://proxy.example/v1/score', {
         method: 'OPTIONS',
-        headers: { origin: 'https://rejusamjohn.pages.dev' },
+        headers: { origin },
       }),
       env()
     );
     expect(res.status).toBe(204);
-    expect(res.headers.get('access-control-allow-origin')).toBe('https://rejusamjohn.pages.dev');
+    expect(res.headers.get('access-control-allow-origin')).toBe(origin);
     expect(res.headers.get('access-control-allow-methods')).toBe('GET, POST, OPTIONS');
     expect(res.headers.get('access-control-allow-headers')).toBe('Content-Type');
     expect(res.headers.get('access-control-max-age')).toBe('86400');

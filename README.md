@@ -9,7 +9,7 @@ Data: Open University Learning Analytics Dataset (OULAD), CC BY 4.0
 (Kuzilek, Hlosta & Zdrahal, 2015, https://doi.org/10.24432/C5KK69). Details, quirks and checks:
 [`docs/data.md`](docs/data.md).
 
-Live demo: https://rejusamjohn.pages.dev/early-warning/ (advisor lists, live scoring of any
+Live demo: https://reju.nz/early-warning/ (advisor lists, live scoring of any
 2014J student with what-if changes, and the deployment piece by piece). It calls the API
 through a small proxy, [`proxy/`](proxy/README.md).
 
@@ -253,7 +253,7 @@ retrain.yml (GitHub Actions, manual)
   -> image: build, scan, push to ECR -> Terraform: Lambda + HTTP API -> call the live API
   -> score.yml: risk lists + drift.json from the live image -> private S3 bucket
 
-demo page (rejusamjohn.pages.dev/early-warning/)
+demo page (reju.nz/early-warning/)
   -> proxy/ (Cloudflare Worker: input checks, rate limits) -> the same HTTP API
   lists on the page: scripts/export_demo.py, 2014J scored once through the live API
 ```
