@@ -1,7 +1,7 @@
 # ssew-proxy
 
 A Cloudflare Worker in front of the scoring API on AWS. The demo page
-(https://rejusamjohn.pages.dev/early-warning/) calls it from the browser, and learners can call it
+(https://reju.nz/early-warning/) calls it from the browser, and learners can call it
 from `curl` or Python. It checks each request, applies rate limits and forwards what passes to
 the API. It stores nothing.
 
@@ -34,7 +34,8 @@ All numbers are in [`limits.json`](limits.json); `test/config.test.ts` checks th
   throttle and the AWS budget alarm remain the backstop.
 - AWS slow or down: 504 after 29 seconds, or 502, both as JSON.
 
-CORS lets browsers call it from `https://rejusamjohn.pages.dev` and `http://localhost:5500`.
+CORS lets browsers call it from `https://reju.nz`, its earlier address
+`https://rejusamjohn.pages.dev`, and `http://localhost:5500`.
 Requests with no `Origin` header (curl, Python) are not browser requests and are served as
 normal.
 
